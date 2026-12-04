@@ -274,9 +274,11 @@
 
 			<div class="drawer-footer">
 				<div class="action-buttons">
+					<!-- Phase 1: hidden - add to chat button
 					<button class="action-btn add-to-chat-btn" on:click={handleAddToChat} aria-label="Add to chat">
 						<Icon name="create" size={24} />
 					</button>
+					-->
 					<button class="action-btn" on:click={handleShare} aria-label="Share">
 						<Icon name="share" size={24} />
 					</button>

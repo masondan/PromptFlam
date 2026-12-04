@@ -34,13 +34,14 @@
 		dispatch('openPersonaSettings');
 	}
 
-	const navItems = [
-		{ name: 'prompts', path: '/', label: 'Prompts' },
-		{ name: 'create', path: '/create', label: 'Create' },
-		{ name: 'notepad', path: '/notepad', label: 'Notepad' },
-		{ name: 'archive', path: '/archive', label: 'Saved' },
-		{ name: 'stylecheck', path: '/style-check', label: 'Style' }
-	];
+	// Phase 1: hidden non-library features (prompts star nav removed; logo now centred instead)
+	// const navItems = [
+	// 	{ name: 'prompts', path: '/', label: 'Prompts' },
+	// 	{ name: 'create', path: '/create', label: 'Create' },
+	// 	{ name: 'notepad', path: '/notepad', label: 'Notepad' },
+	// 	{ name: 'archive', path: '/archive', label: 'Saved' },
+	// 	{ name: 'stylecheck', path: '/style-check', label: 'Style' }
+	// ];
 
 	function isActive(itemPath) {
 		if (itemPath === '/') {
@@ -62,8 +63,11 @@
 			<flam-nav current="promptflam"></flam-nav>
 		</div>
 		<img src="/logos/logo-promptflam.png" alt="PromptFlam" class="logo" />
+		<!-- Balances hamburger width on desktop so logo sits truly centred -->
+		<div class="header-spacer" aria-hidden="true"></div>
 	</div>
 
+	<!-- Phase 1: hidden - prompts star nav (logo is now the sole header content)
 	<nav class="nav" aria-label="Main navigation">
 		{#each navItems as item}
 			<a
@@ -77,6 +81,7 @@
 			</a>
 		{/each}
 	</nav>
+	-->
 
 </header>
 
@@ -181,19 +186,31 @@
 		transform: translateX(-50%);
 	}
 
+	/* Placeholder matching the hamburger's width so the logo stays centred on desktop */
+	.header-spacer {
+		display: none;
+	}
+
 	@media (min-width: 680px) {
 		.header-top {
 			position: static;
-			gap: var(--spacing-sm);
-			width: auto;
+			gap: 0;
+			width: 100%;
 			height: auto;
-			justify-content: flex-start;
+			/* hamburger | logo | spacer — equal-width end items keep the logo truly centred */
+			justify-content: space-between;
 		}
 
 		/* On desktop logo flows normally in the flex row */
 		.logo {
 			position: static;
 			transform: none;
+		}
+
+		.header-spacer {
+			display: block;
+			width: 22px;
+			flex-shrink: 0;
 		}
 	}
 
