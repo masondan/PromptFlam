@@ -158,7 +158,7 @@
     "subCategory": "Image gen",
     "styleSelector": true,
     "styleGuideIncluded": false,
-    "prompt": "Act as an art director. Create an image that will engage an online audience of [who, where].\nSubject: [who or what – age, gender, attire, expression, doing what]\nSetting: [Background, environment]\nStyle: [close-up] [head-and-shoulders] [medium] [wide] [bird's-eye] [tight crop] [mood, lighting]"
+    "prompt": "Subject: [who or what – age, gender, attire, expression, doing what]\nSetting: [Background, environment]\nStyle: [close-up] [head-and-shoulders] [medium] [wide] [bird's-eye] [tight crop] [mood, lighting]"
   },
   {
     "id": 24,
